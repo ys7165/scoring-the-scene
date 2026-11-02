@@ -1,0 +1,6 @@
+clips/
+*.wav
+features.csv
+__pycache__/
+.DS_Store
+*.part
