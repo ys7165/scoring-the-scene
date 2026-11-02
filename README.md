@@ -75,6 +75,11 @@ redistributing copyrighted material.
 
 - All films are pre-1960 public domain, so findings apply to classic-era
   scoring, not film music generally.
+- 41 of the 192 films predate 1927 (18 comedy, 9 romance, 8 horror, 6 action).
+  Silent films may carry scores added long after release, in which case release
+  year dates neither the music nor the recording, and the era control is weaker
+  for those films. They are kept because Action and Horror have no spare
+  pre-1940 films to replace them.
 - OSSL-v2's audio is Demucs-separated from full film mixes. Separation quality
   likely varies with how loud the dialogue and effects were, which itself
   correlates with genre.
