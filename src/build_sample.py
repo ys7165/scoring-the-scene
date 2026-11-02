@@ -5,9 +5,11 @@ Build a genre- and era-balanced, film-held-out sample from OSSL-v2 metadata.csv.
     python build_sample.py OSSL-v2/metadata.csv
 
 Writes:
-    sample_films.csv   one row per selected film: movie_id, genre, year, era,
-                       clip_budget, split  (this is your manifest)
+    sample_films.csv   one row per selected film: movie_id, imdb_id, genre, year,
+                       era, clip_budget, split  (this is your manifest)
     sample_report.txt  the counts, for your slides
+    clip_listing.csv   next to metadata.csv: every clip in the dataset, fetched
+                       once from the Hub - delete it to re-fetch
 
 Design decisions, all changeable at the top:
   - 4 classes, one label each. Films carrying more than one target genre are
@@ -18,12 +20,19 @@ Design decisions, all changeable at the top:
   - Equal films per (genre, era) cell, so release era cannot correlate with
     the label.
   - A per-film clip cap, so one long film can't dominate its class.
+  - Clips shorter than MIN_SPAN don't count towards a film, the same rule
+    download_clips.py applies, so every selected film can fill its clip budget.
+  - One row per IMDb id. OSSL-v2 lists some films under several movie_ids, which
+    would otherwise put the same film on both sides of a split.
 """
 
+import os
 import sys
 import csv
 import random
 from collections import defaultdict
+
+from download_clips import MIN_SPAN, list_all_clips, span_of
 
 TARGET_GENRES = ["Horror", "Action", "Romance", "Comedy"]
 ERA_BINS = [(0, 1939, "pre-1940"), (1940, 1959, "1940-59")]
@@ -50,12 +59,35 @@ def era_of(year):
     return None
 
 
+def usable_clip_counts(cache):
+    """(ossl_split, movie_id) -> number of clips at least MIN_SPAN long."""
+    if not os.path.exists(cache):
+        print("Listing clips from the Hub (about a minute)...")
+        with open(cache, "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(["ossl_split", "movie_id", "clip_id"])
+            w.writerows(list_all_clips())
+
+    counts = defaultdict(int)
+    with open(cache, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            span = span_of(row["clip_id"])
+            if span is not None and span >= MIN_SPAN:
+                counts[(row["ossl_split"], row["movie_id"])] += 1
+    return counts
+
+
 def main(path):
     random.seed(SEED)
 
+    usable = usable_clip_counts(os.path.join(os.path.dirname(path), "clip_listing.csv"))
+
+    by_imdb = {}                # imdb_id -> film dict with the most usable clips
     cells = defaultdict(list)   # (genre, era) -> [film dicts]
     dropped_multi = 0
     dropped_era = 0
+    dropped_dup = 0
+    dropped_short = 0
     total = 0
 
     with open(path, newline="", encoding="utf-8") as f:
@@ -72,18 +104,28 @@ def main(path):
             if era is None:
                 dropped_era += 1
                 continue
-            n_clips = int(row.get("n_clips") or 0)
-            if n_clips < 3:
-                continue
-            cells[(hits[0], era)].append({
+            film = {
                 "movie_id": row.get("movie_id", ""),
+                "imdb_id": row.get("imdb_id", ""),
                 "title": row.get("movie_title", ""),
                 "genre": hits[0],
                 "year": year,
                 "era": era,
-                "n_clips": n_clips,
+                "n_clips": usable[(row.get("split", ""), row.get("movie_id", ""))],
                 "their_split": row.get("split", ""),
-            })
+            }
+            key = film["imdb_id"] or film["movie_id"]
+            if key in by_imdb:
+                dropped_dup += 1
+                if film["n_clips"] <= by_imdb[key]["n_clips"]:
+                    continue
+            by_imdb[key] = film
+
+    for film in by_imdb.values():
+        if film["n_clips"] < 3:
+            dropped_short += 1
+            continue
+        cells[(film["genre"], film["era"])].append(film)
 
     # the binding constraint: smallest cell decides every cell
     sizes = {k: len(v) for k, v in cells.items()}
@@ -110,7 +152,7 @@ def main(path):
             d["split"] = "train" if i < cut else "test"
 
     with open("sample_films.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["movie_id", "title", "genre", "year",
+        w = csv.DictWriter(f, fieldnames=["movie_id", "imdb_id", "title", "genre", "year",
                                           "era", "n_clips", "clip_budget",
                                           "split", "their_split"])
         w.writeheader()
@@ -121,6 +163,8 @@ def main(path):
     lines.append(f"Films in metadata.csv: {total}")
     lines.append(f"Dropped, >1 target genre: {dropped_multi}")
     lines.append(f"Dropped, outside era bins: {dropped_era}")
+    lines.append(f"Dropped, repeat of a film already listed (same IMDb id): {dropped_dup}")
+    lines.append(f"Dropped, fewer than 3 clips of at least {MIN_SPAN / 100:g} s: {dropped_short}")
     lines.append("")
     lines.append("Available per cell (genre x era), single-label only:")
     for k in sorted(sizes):

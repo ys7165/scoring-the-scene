@@ -1,6 +1,8 @@
 clips/
 *.wav
 features.csv
+data/metadata.csv
+data/clip_listing.csv
 __pycache__/
 .DS_Store
 *.part

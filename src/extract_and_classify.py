@@ -7,7 +7,7 @@ Extract features from the downloaded clips, then classify genre.
 Caches features in features.csv - delete that file to re-extract.
 
 Runs three feature conditions through logistic regression with GroupKFold
-grouped by movie_id, so no film ever appears in both train and test:
+grouped by imdb_id, so no film ever appears in both train and test:
 
     control   loudness, dynamic range, spectral centroid, onset rate
               -> can production style alone predict genre?
@@ -126,6 +126,7 @@ def extract(index_csv, cache="features.csv"):
             feats = {**control_features(y, sr), **timbral_features(y, sr)}
             feats.update({
                 "clip_id": r["clip_id"], "movie_id": r["movie_id"],
+                "imdb_id": r["imdb_id"],
                 "genre": r["genre"], "era": r.get("era", ""),
                 "year": r.get("year", ""), "duration": len(y) / sr,
             })
@@ -153,16 +154,20 @@ def classify(df, out_fig="confusion_matrix.png"):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
+    if "imdb_id" not in df.columns:
+        sys.exit("Features have no imdb_id, so folds can't be grouped by film. "
+                 "Delete the cached features and re-extract.")
+
     df = df.dropna(subset=["genre"])
     genres = sorted(df["genre"].unique())
-    groups = df["movie_id"].values
+    groups = df["imdb_id"].values
     y = df["genre"].values
 
     ctl = [c for c in df.columns if c.startswith("ctl_")]
     tim = [c for c in df.columns if c.startswith(("mfcc", "dmfcc", "tim_"))]
     conditions = {"control": ctl, "timbral": tim, "both": ctl + tim}
 
-    n_films = df["movie_id"].nunique()
+    n_films = df["imdb_id"].nunique()
     n_splits = min(5, n_films // len(genres)) or 2
     print(f"\n{len(df)} clips, {n_films} films, {len(genres)} genres")
     print(f"Chance macro-F1 ~ {1/len(genres):.2f}; GroupKFold, {n_splits} folds, "

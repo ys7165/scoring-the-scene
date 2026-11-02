@@ -43,7 +43,9 @@ python3 src/download_clips.py sample_films.csv --per-genre 4   # pilot
 python3 src/extract_and_classify.py clips_index.csv
 ```
 
-Drop `--per-genre` for the full sample (264 films, ~4 GB of audio).
+The pilot fetches about 1 GB. Drop `--per-genre` for the full sample (192 films,
+~10 GB of audio). `build_sample.py` lists the dataset's clips once and caches
+them in `data/clip_listing.csv`.
 
 ## Sampling
 
@@ -52,13 +54,16 @@ Drop `--per-genre` for the full sample (264 films, ~4 GB of audio).
 | Films with genre labels in OSSL-v2 | — | 1,812 |
 | Carrying >1 target genre | 268 | |
 | Outside the era bins (pre-1940, 1940–59) | 135 | |
-| Fewer than 3 clips | 106 | |
-| Era quota: 24 pre-1940 + 42 from 1940–59 per class | — | 264 films, 66 per genre |
+| Repeat of a film already listed (same IMDb id) | 14 | |
+| Fewer than 3 clips of at least 10 s | 97 | |
+| Era quota: 24 films per genre per era bin | — | 192 films, 48 per genre |
 
 Evaluation is film-held-out: every clip from a film goes entirely to train or
 entirely to test. Clips from one film share a composer, orchestra and recording
 chain, so a clip-level split would let the model identify the film instead of
-the genre — the album effect (Flexer & Pampalk, 2005) applied to films.
+the genre — the album effect (Flexer & Pampalk, 2005) applied to films. Folds
+group by IMDb id rather than `movie_id`, because OSSL-v2 lists some films under
+several `movie_id`s.
 
 ## What's in the repo
 

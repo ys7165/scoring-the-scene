@@ -2,16 +2,16 @@
 """
 Download only the OSSL-v2 audio clips your sample needs.
 
-    python3 download_clips.py sample_films.csv                 # everything (~4 GB)
-    python3 download_clips.py sample_films.csv --per-genre 4   # pilot (~250 MB)
+    python3 download_clips.py sample_films.csv                 # everything (~10 GB)
+    python3 download_clips.py sample_films.csv --per-genre 4   # pilot (~1 GB)
     python3 download_clips.py sample_films.csv --dry-run       # just report sizes
 
 Stdlib only - no huggingface_hub, no hf CLI, nothing to break.
 
 Writes:
     clips/<genre>/<clip_id>.wav
-    clips_index.csv    one row per downloaded clip: clip_id, movie_id, genre,
-                       era, year, split, span, path
+    clips_index.csv    one row per downloaded clip: clip_id, movie_id, imdb_id,
+                       genre, era, year, split, span, path
 
 Audio lives at <ossl_split>/audio/<movie_id>/<clip_id>.wav where ossl_split is
 OSSL's own train/test assignment (the `their_split` column), NOT your 70/30
@@ -22,6 +22,7 @@ import argparse
 import csv
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -32,10 +33,12 @@ REPO = "McAuley-Lab/OSSL-v2"
 API = f"https://huggingface.co/api/datasets/{REPO}/tree/main/"
 RAW = f"https://huggingface.co/datasets/{REPO}/resolve/main/"
 
-# clip_id = <movie>_<idx>_<start>_<end>; spans are in the dataset's own units,
-# and relative length is all we need. Anything under this is too short to be a
-# usable excerpt.
-MIN_SPAN = 4000
+# clip_id = <movie>_<idx>_<start>_<end>; spans are in hundredths of a second.
+# Anything under this is too short to be a usable excerpt. build_sample.py
+# applies the same floor when choosing films, so raising it can't unbalance the
+# sample after the fact. 10 s is OSSL-v2's own minimum clip length: it keeps
+# every clip. Raising it shrinks the sample (15 s: 136 films, 20 s: 120, 40 s: 16).
+MIN_SPAN = 1000
 
 
 def fetch_json(url, tries=3):
@@ -65,6 +68,34 @@ def span_of(clip_id):
         return int(parts[-1]) - int(parts[-2])
     except ValueError:
         return None
+
+
+def list_all_clips():
+    """Every .wav in the dataset as (ossl_split, movie_id, clip_id), in one
+    paged sequential listing. Listing per film trips the Hub's rate limit when
+    done for hundreds of films."""
+    out = []
+    for ossl_split in ("train", "test"):
+        url = f"{API}{ossl_split}/audio?recursive=true"
+        while url:
+            req = urllib.request.Request(url, headers={"User-Agent": "ossl-sampler"})
+            try:
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    entries = json.load(r)
+                    link = r.headers.get("Link") or ""
+            except urllib.error.HTTPError as e:
+                if e.code != 429:
+                    raise
+                time.sleep(min(int(e.headers.get("Retry-After") or 60), 120))
+                continue
+            for e in entries:
+                parts = e.get("path", "").split("/")
+                if e.get("type") == "file" and parts[-1].endswith(".wav"):
+                    out.append((ossl_split, parts[-2], parts[-1][:-4]))
+            match = re.search(r'<([^>]+)>;\s*rel="next"', link)
+            url = match.group(1) if match else None
+            time.sleep(1)
+    return out
 
 
 def list_clips(ossl_split, movie_id):
@@ -122,7 +153,7 @@ def main():
     if not films:
         sys.exit("manifest is empty")
 
-    missing = {"movie_id", "genre", "clip_budget", "their_split"} - set(films[0])
+    missing = {"movie_id", "imdb_id", "genre", "clip_budget", "their_split"} - set(films[0])
     if missing:
         sys.exit(f"manifest is missing columns: {sorted(missing)}")
 
@@ -162,7 +193,7 @@ def main():
         if args.dry_run:
             for c in picked:
                 index.append({**{k: film.get(k, "") for k in
-                                 ("movie_id", "genre", "era", "year", "split")},
+                                 ("movie_id", "imdb_id", "genre", "era", "year", "split")},
                               "clip_id": c["clip_id"], "span": c["span"],
                               "path": ""})
             continue
@@ -176,13 +207,13 @@ def main():
                 failures.append((c["clip_id"], info))
                 continue
             index.append({**{k: film.get(k, "") for k in
-                             ("movie_id", "genre", "era", "year", "split")},
+                             ("movie_id", "imdb_id", "genre", "era", "year", "split")},
                           "clip_id": c["clip_id"], "span": c["span"],
                           "path": dest})
 
     with open("clips_index.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["clip_id", "movie_id", "genre", "era",
-                                          "year", "split", "span", "path"])
+        w = csv.DictWriter(f, fieldnames=["clip_id", "movie_id", "imdb_id", "genre",
+                                          "era", "year", "split", "span", "path"])
         w.writeheader()
         for row in index:
             w.writerow(row)
