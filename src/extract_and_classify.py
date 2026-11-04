@@ -56,7 +56,7 @@ def normalize(y, sr):
 
 
 def control_features(y, sr):
-    """Four deliberately dumb measures. The Clever Hans check."""
+    """Five deliberately dumb measures. The Clever Hans check."""
     import librosa
     rms = librosa.feature.rms(y=y)[0]
     rms_db = 20 * np.log10(np.maximum(rms, 1e-10))
@@ -218,10 +218,12 @@ def classify(df, out_fig="confusion_matrix.png"):
 
     ctl_m, both_m = results["control"][0], results["both"][0]
     print("\nRead it this way:")
-    print(f"  control alone {ctl_m:.3f} vs chance {1/len(genres):.2f} — "
-          f"{'production style carries real signal; say so' if ctl_m > 1/len(genres) + 0.1 else 'production style alone explains little, good'}")
-    print(f"  timbral adds {results['timbral'][0] - ctl_m:+.3f} over control")
-    print(f"  the gap between control and both is your actual finding")
+    print(f"  control alone {ctl_m:.3f} vs nominal chance {1/len(genres):.2f}: if real, "
+          f"that signal is production style, not composition")
+    print(f"  timbral minus control {results['timbral'][0] - ctl_m:+.3f}, "
+          f"both minus control {both_m - ctl_m:+.3f}: the gap is your actual finding")
+    print("  none of these are significance tests; run permutation_test.py on "
+          "the features before claiming a score or gap is real")
 
 
 if __name__ == "__main__":
