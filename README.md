@@ -2,9 +2,8 @@
 
 Which musical properties of 1928–59 film scores distinguish comedies from dramas, and how well nine interpretable musical features classify them.
 
-Everything here reproduces the reported results from public data
-([OSSL-v2](https://huggingface.co/datasets/McAuley-Lab/OSSL-v2): public-domain films with
-their music separated from dialogue and effects). All paths are relative to this
+Uses [OSSL-v2](https://huggingface.co/datasets/McAuley-Lab/OSSL-v2): public-domain films with
+their music separated from dialogue and effects. All paths are relative to this
 folder, so it runs from anywhere.
 
 ## Quick start
