@@ -1,8 +1,6 @@
 # Scoring the Scene: comedy vs. drama from film-score audio
 
-Camera-ready code for the comedy-vs-drama findings: which musical properties of
-1928–59 film scores distinguish comedies from dramas, and how well nine
-interpretable musical features classify them.
+Which musical properties of 1928–59 film scores distinguish comedies from dramas, and how well nine interpretable musical features classify them.
 
 Everything here reproduces the reported results from public data
 ([OSSL-v2](https://huggingface.co/datasets/McAuley-Lab/OSSL-v2): public-domain films with
