@@ -7,7 +7,7 @@ recomputed from OSSL-v2's metadata.csv and clip listing.
 
 Each film is counted under the first rule it fails, in this order:
     duplicate IMDb id (the listing with the most usable clips is kept; ties: the most
-    usable music; one tie follows the original run, see KEPT_LISTING), silent (< 1928),
+    usable music; one tie is set by hand, see KEPT_LISTING), silent (< 1928),
     1960 or later, musical / music, Comedy + Drama tags, neither class, < 30 s of usable music
 Usable music = total length of the film's clips that are at least 10 s long.
 Also checks that every film of data/sample/films.csv is eligible under these rules.
@@ -40,11 +40,10 @@ def era_of(y):
     return "1928-39" if 1928 <= y <= 1939 else ("1940-59" if 1940 <= y <= 1959 else None)
 
 
-# The original pipeline (build_sample_m30.py) deduplicated with pandas' default sort, which
-# breaks ties arbitrarily. Only one tie changes eligibility: The Phantom Empire (1935) has two
-# listings with 2 usable clips each; the original kept listing 603 (21.6 s of usable music, so
-# the film fails the 30 s rule) rather than 597 (32.5 s). The drama sample was drawn from that
-# pool (450 eligible dramas), so I keep the same listing here to describe it exactly.
+# Exception to the tie rule. The Phantom Empire (1935) has two listings with 2 usable clips
+# each: 603 (21.6 s of usable music, so the film fails the 30 s rule) and 597 (32.5 s). The
+# drama sample was drawn from the pool with listing 603 (450 eligible dramas), so that listing
+# is set here to describe the pool exactly. It is the only tie that changes eligibility.
 KEPT_LISTING = {"tt0026867": 603}
 
 
@@ -69,7 +68,7 @@ def main():
     m.loc[m["key"] == "", "key"] = "movie_" + m["movie_id"].astype(str)
     # one listing per IMDb id: the most usable clips, ties broken by the most usable music
     m = m.sort_values(["n", "music_s"], ascending=False, kind="mergesort")
-    # ...except where the original sample was drawn with a different listing (see KEPT_LISTING)
+    # ...except where the sample was drawn with a different listing (see KEPT_LISTING)
     for imdb, movie_id in KEPT_LISTING.items():
         first = (m["key"] == imdb) & (m["movie_id"] == movie_id)
         m = pd.concat([m[first], m[~first]])

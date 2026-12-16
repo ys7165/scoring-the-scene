@@ -4,11 +4,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OSSL = DATA / "ossl"                  # OSSL-v2 metadata (inputs)
-SAMPLE = DATA / "sample"              # the 382-film sample used in the findings
+SAMPLE = DATA / "sample"              # the 382-film sample
 AUDIO = ROOT / "audio"                # downloaded clips: audio/<clip_id>.wav
 CACHE = ROOT / "cache"                # extracted features
 RESULTS = ROOT / "results"            # everything the scripts produce
-REFERENCE = ROOT / "reference_results"  # the results reported in the findings (from the HPC run)
 
 CLIPS_CSV = SAMPLE / "clips.csv"
 FILMS_CSV = SAMPLE / "films.csv"

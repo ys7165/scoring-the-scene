@@ -25,7 +25,7 @@ def load_clips(clips_csv=None, audio_dir=None, classes=paths.CLASSES, strict=Tru
     present = c["path"].map(os.path.exists)
     if (~present).any():
         msg = (f"{int((~present).sum())} of {len(c)} clips are missing from {audio_dir} "
-               f"(run scripts/02_get_audio.py). Results would differ from the findings.")
+               f"(run scripts/02_get_audio.py). Results would not cover the full sample.")
         if strict:
             raise SystemExit(msg)
         print("WARNING:", msg)

@@ -46,8 +46,7 @@ def cv_folds(films, k, seed):
 def bootstrap_auc(film_tables, ref, n=2000, seed=0):
     """Resample films (within class) 2000 times and recompute every table's film AUC on
     the same resamples: 95% percentile interval of each AUC. `ref` names the table whose
-    film order defines the resamples (any table gives the same films; kept for exact
-    reproducibility of the original run)."""
+    film order defines the resamples (every table holds the same films)."""
     from sklearn.metrics import roc_auc_score
     rng = np.random.default_rng(seed)
     base = film_tables[ref].set_index("film")

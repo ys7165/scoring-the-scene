@@ -6,20 +6,22 @@ Uses [OSSL-v2](https://huggingface.co/datasets/McAuley-Lab/OSSL-v2): public-doma
 their music separated from dialogue and effects. All paths are relative to this
 folder, so it runs from anywhere.
 
+This repository covers the main comedy-versus-drama study. Code for the two pilot studies is not included.
+
 ## Quick start
 
 1. Make a Python 3.12 environment and install the pinned packages, with venv:
 
    ```bash
-   cd "scoring-the-scene-(camera-ready)"
-   python3 -m venv .venv && source .venv/bin/activate
+   cd scoring-the-scene
+   python3.12 -m venv .venv && source .venv/bin/activate
    pip install -r requirements.txt
    ```
 
    or with conda (needed on Intel Macs, where numba has no pip wheels):
 
    ```bash
-   cd "scoring-the-scene-(camera-ready)"
+   cd scoring-the-scene
    conda create -y -p ./.venv python=3.12 && conda activate ./.venv
    conda install -y -c conda-forge --override-channels numba=0.68.1 llvmlite=0.50.0
    pip install -r requirements.txt
@@ -32,8 +34,7 @@ folder, so it runs from anywhere.
    ```
 
 `run_all.py` without `--get-audio` skips the download (use it once `audio/` is filled).
-The last step compares every reported number (dataset counts and results) with the
-findings and lists any difference.
+All tables are written to `results/`.
 
 ## What each script produces
 
@@ -45,7 +46,6 @@ findings and lists any difference.
 | `scripts/04_classifier.py` | Logistic regression with 5×5 cross-validation over films: compares the 4 original, 9 musical and 13 combined features (whole clips), and whole clips vs 10 s windows (musical features); film AUC with bootstrap CIs | `results/classifier_feature_sets.csv`, `results/classifier_conditions.csv`, `results/films_*.csv`, `results/weights_*.csv` |
 | `scripts/05_feature_tests.py` | Tests each musical feature on its own: comedy–drama difference adjusted for era (d, 95% CI, HC3 p) | `results/feature_tests.csv` |
 | `scripts/06_feature_weights.py` | Fits all 9 standardized musical features together (plus era) on films; bootstrap CIs for each weight | `results/feature_weights.csv` |
-| `scripts/07_compare_with_reference.py` | Compares every reported number with the original run in `reference_results/` and lists any that differ | `results/comparison_with_reference.csv` |
 
 The scripts share the analysis code in `scoring_the_scene/` (paths, audio loading, the two
 feature sets, cross-validation, statistics).
@@ -63,7 +63,7 @@ cached, so later scripts and reruns are fast).
   10 s), with the song each belongs to (clips less than 60 s apart in a film).
 
 Class rules: **comedy** = IMDb Comedy tag without Drama; **drama** = Drama tag without
-Comedy. All comedies are used; dramas are drawn at random to match the comedies within
+Comedy. All comedies are used; dramas are sampled to match the comedies within
 each era. `01_dataset_report.py` recomputes the eligibility and exclusion counts from
 the metadata and checks every sample film against the rules.
 
@@ -87,14 +87,15 @@ Comedy is label 1: positive d and weights mean higher in / pointing toward comed
 
 * Folds, bootstraps and draws use fixed seeds; the row order of `data/sample/clips.csv`
   determines the folds, so keep it unchanged.
-* `requirements.txt` pins the versions of the original run. Other versions of librosa or
-  its resampler can change feature values slightly (and so results in the third decimal).
-* `reference_results/features/` holds the original run's feature values, for tracing any
-  difference to individual clips.
+* `requirements.txt` pins the package versions. Other versions of librosa or its resampler
+  can change feature values slightly (and so results in the third decimal). scikit-learn
+  older than 1.8 assigns films to different folds from the same seeds, which shifts the
+  classifier results slightly (film AUC 0.737 instead of 0.741).
 * Feature extraction runs once in the main process before starting the parallel workers, so
   librosa's numba code is compiled and cached a single time. Without this, workers compiling
   simultaneously on a fresh install could crash with a segmentation fault.
 * Duplicate OSSL listings of one film are reduced to the listing with the most usable clips
-  (ties: the most usable music). One tie, The Phantom Empire (1935), keeps the listing the
-  original run kept, so the report gives the pool the sample was drawn from (74 films under
-  30 s of music; 450 eligible dramas). See `KEPT_LISTING` in `scripts/01_dataset_report.py`.
+  (ties: the most usable music). One tie, The Phantom Empire (1935), is set by
+  hand to the listing with less music, because the drama sample was drawn from the pool
+  with that listing (74 films under 30 s of music; 450 eligible dramas). See `KEPT_LISTING`
+  in `scripts/01_dataset_report.py`.

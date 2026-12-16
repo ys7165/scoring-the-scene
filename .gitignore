@@ -6,3 +6,5 @@ data/clip_listing.csv
 __pycache__/
 .DS_Store
 *.part
+audio/
+.venv/

@@ -1,0 +1,9 @@
+reason,films
+Duplicate IMDb id,30
+Silent (< 1928),193
+1960 or later,235
+Musical / Music,199
+Comedy + Drama tags,69
+Neither class (no Comedy or Drama tag),371
+Less than 30 s of usable music,74
+Total excluded,1171
