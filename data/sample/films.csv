@@ -1,0 +1,383 @@
+imdb_id,title,year,movie_id,genre,era,ossl_split,n_clips,n_songs,music_s,genres,medium
+tt0041503,Impact,1949,1,drama,1940-59,train,12,10,465.40999999999997,"Crime, Drama, Film-Noir, Thriller",live action
+tt0037638,Detour,1945,4,drama,1940-59,train,12,10,419.31,"Crime, Drama, Film-Noir",live action
+tt0038300,Angel on My Shoulder,1946,13,comedy,1940-59,train,12,9,443.63,"Adventure, Comedy, Fantasy, Romance",live action
+tt0039645,My Favorite Brunette,1947,14,comedy,1940-59,train,8,4,153.05,"Comedy, Crime, Mystery, Romance, Thriller",live action
+tt0035317,Sherlock Holmes and the Secret Weapon,1942,15,drama,1940-59,train,12,10,180.38,"Adventure, Crime, Drama, Mystery, Thriller",live action
+tt0031322,The Flying Deuces,1939,39,comedy,1928-39,train,12,10,353.37,"Comedy, Family, War",live action
+tt0029606,A Star Is Born,1937,45,drama,1928-39,train,12,9,575.0,"Drama, Romance",live action
+tt0033787,King of the Zombies,1941,57,comedy,1940-59,train,12,6,241.84,"Adventure, Comedy, Horror",live action
+tt0052655,A Bucket of Blood,1959,60,comedy,1940-59,train,12,9,273.99,"Comedy, Crime, Horror",live action
+tt0041098,Africa Screams,1949,69,comedy,1940-59,train,7,6,89.23,"Action, Adventure, Comedy",live action
+tt0032881,Our Town,1940,79,drama,1940-59,train,12,10,246.96,"Drama, Family, Romance",live action
+tt0039566,Life with Father,1947,80,comedy,1940-59,train,12,7,328.73,"Comedy, Family",live action
+tt0034303,Topper Returns,1941,94,comedy,1940-59,test,12,7,270.66,"Comedy, Fantasy, Mystery, Romance",live action
+tt0034274,That Uncertain Feeling,1941,95,comedy,1940-59,test,12,9,284.4,Comedy,live action
+tt0024803,Zéro de conduite : Jeunes diables au collège,1933,97,drama,1928-39,train,12,4,383.79,Drama,live action
+tt0038991,The Stranger,1946,135,drama,1940-59,train,12,9,196.57,"Crime, Drama, Film-Noir, Mystery, Thriller",live action
+tt0037798,I Accuse My Parents,1944,153,drama,1940-59,train,12,10,389.87,"Crime, Drama",live action
+tt0033627,49th Parallel,1941,158,drama,1940-59,train,12,8,339.46,"Drama, Thriller, War",live action
+tt0037547,Blood on the Sun,1945,198,drama,1940-59,train,12,10,356.44,"Drama, Romance, Thriller, War",live action
+tt0020785,Conspiracy,1930,199,comedy,1928-39,train,3,2,59.49,"Comedy, Crime, Mystery, Romance",live action
+tt0019798,The Dance of Life,1929,200,drama,1928-39,train,12,8,622.23,"Drama, Romance",live action
+tt0022086,Lonely Wives,1931,212,comedy,1928-39,train,5,4,134.69,"Comedy, Romance",live action
+tt0022326,The Royal Bed,1931,216,comedy,1928-39,train,3,3,41.57,Comedy,live action
+tt0044125,Three Guys Named Mike,1951,221,comedy,1940-59,train,5,2,65.72,"Comedy, Romance",live action
+tt0030981,Wives Under Suspicion,1938,227,drama,1928-39,train,12,6,380.74,"Crime, Drama, Romance",live action
+tt0037749,The Great Flamarion,1945,231,drama,1940-59,train,12,8,356.89,"Crime, Drama, Film-Noir, Mystery, Romance, Thriller",live action
+tt0031709,Nancy Drew... Reporter,1939,235,comedy,1928-39,train,12,7,216.54,"Comedy, Crime, Family, Mystery",live action
+tt0020030,The Iron Mask,1929,242,drama,1928-39,train,12,11,1542.37,"Adventure, Drama, History, Romance",live action
+tt0035640,The Ape Man,1943,247,drama,1940-59,train,12,8,231.43,"Drama, Horror, Sci-Fi",live action
+tt0037151,One Body Too Many,1944,249,comedy,1940-59,train,12,8,462.19,"Comedy, Horror, Mystery",live action
+tt0034224,Spooks Run Wild,1941,257,comedy,1940-59,train,12,8,257.35,"Horror, Comedy",live action
+tt0052394,The Wild Women of Wongo,1959,262,comedy,1940-59,train,12,9,343.96,"Adventure, Comedy",live action
+tt0033491,Cottage to Let,1941,277,comedy,1940-59,train,10,7,156.57,"Comedy, Mystery, Thriller, War",live action
+tt0039825,The Sin of Harold Diddlebock,1947,279,comedy,1940-59,train,12,7,264.43,Comedy,live action
+tt0040550,Louisiana Story,1948,281,drama,1940-59,train,12,9,787.6899999999999,"Adventure, Drama",live action
+tt0024961,The Cat's-Paw,1934,290,comedy,1928-39,train,10,6,125.36,Comedy,live action
+tt0019655,Asphalt,1929,291,drama,1928-39,train,12,10,2284.1,"Crime, Drama, Romance",live action
+tt0044406,Bela Lugosi Meets a Brooklyn Gorilla,1952,292,comedy,1940-59,train,12,8,214.0,"Comedy, Horror, Sci-Fi",live action
+tt0042210,Atoll K,1950,301,comedy,1940-59,train,12,7,292.89,Comedy,live action
+tt0037576,Captain Kidd,1945,314,drama,1940-59,train,12,12,308.87,"Adventure, Biography, Drama, History",live action
+tt0037449,The Way Ahead,1944,316,drama,1940-59,train,12,9,316.27000000000004,"Drama, War",live action
+tt0035784,Dead Men Walk,1943,317,drama,1940-59,train,12,9,190.17,"Drama, Horror",live action
+tt0035939,Ghosts on the Loose,1943,318,comedy,1940-59,train,8,4,169.05,Comedy,live action
+tt0020451,Staroye i novoye,1929,348,drama,1928-39,train,12,7,2945.64,Drama,live action
+tt0032247,Beyond Tomorrow,1940,362,drama,1940-59,train,12,9,511.15,"Drama, Fantasy, Romance",live action
+tt0039219,Brideless Groom,1947,364,comedy,1940-59,train,3,1,47.33,"Short, Comedy, Romance",live action
+tt0027529,Disorder in the Court,1936,368,comedy,1928-39,train,4,2,65.41,"Short, Comedy, Crime",live action
+tt0195256,Shen nu,1934,375,drama,1928-39,train,12,10,2227.29,Drama,live action
+tt0028785,Dick Tracy,1937,399,comedy,1928-39,train,8,8,123.12,"Action, Comedy, Crime, Family, Thriller",live action
+tt0053241,Santa Claus,1959,481,comedy,1940-59,train,12,10,412.12,"Comedy, Family, Fantasy, Horror",live action
+tt0031387,The Gorilla,1939,540,comedy,1928-39,train,6,3,94.83,"Comedy, Horror",live action
+tt0038574,Great Expectations,1946,551,drama,1940-59,train,12,9,443.63,"Adventure, Drama, Mystery, Romance",live action
+tt0039152,Angel and the Badman,1947,555,drama,1940-59,train,12,7,349.55,"Drama, Romance, Western",live action
+tt0024055,The Ghoul,1933,574,drama,1928-39,train,12,9,476.27,"Action, Drama, Horror, Mystery, Romance",live action
+tt0039324,Dishonored Lady,1947,643,drama,1940-59,train,12,9,226.63,"Crime, Drama",live action
+tt0043327,Behave Yourself!,1951,646,comedy,1940-59,train,12,8,227.91,"Comedy, Crime",live action
+tt0021312,Romance sentimentale,1930,653,comedy,1928-39,train,9,7,127.91,"Comedy, Short",live action
+tt0023498,Speak Easily,1932,656,comedy,1928-39,train,10,4,161.54000000000002,Comedy,live action
+tt0024124,His Private Secretary,1933,657,comedy,1928-39,train,8,1,137.07,"Comedy, Romance",live action
+tt0030652,The Rage of Paris,1938,660,comedy,1928-39,train,4,4,126.38000000000001,Comedy,live action
+tt0033459,Cheers for Miss Bishop,1941,664,drama,1940-59,train,12,9,259.12,"Drama, Romance",live action
+tt0034973,Let's Get Tough!,1942,666,comedy,1940-59,train,8,4,107.93,Comedy,live action
+tt0038704,Love Laughs at Andy Hardy,1946,670,comedy,1940-59,train,12,6,287.79,"Comedy, Family, Romance",live action
+tt0039340,Dreams That Money Can Buy,1947,688,drama,1940-59,train,12,7,508.14,"Drama, Fantasy",live action
+tt0037711,Fog Island,1945,693,drama,1940-59,train,12,10,187.44,"Drama, Horror, Mystery, Romance, Thriller",live action
+tt0035741,Clancy Street Boys,1943,697,comedy,1940-59,train,6,3,111.96000000000001,Comedy,live action
+tt0040626,My Dear Secretary,1948,727,comedy,1940-59,train,12,11,175.73,"Comedy, Romance",live action
+tt0033613,Flying Wild,1941,731,comedy,1940-59,train,4,4,90.07,"Comedy, Mystery",live action
+tt0028827,Elephant Boy,1937,745,drama,1928-39,train,12,11,367.77,"Adventure, Drama, Family",live action
+tt0029611,Storm in a Teacup,1937,749,comedy,1928-39,test,4,3,66.22,"Comedy, Romance",live action
+tt0036870,"Go Down, Death!",1945,780,drama,1940-59,test,12,8,372.4,Drama,live action
+tt0033236,Waldo's Last Stand,1940,789,comedy,1940-59,test,4,3,72.77,"Short, Comedy, Family",live action
+tt0022402,The Stolen Jools,1931,810,comedy,1928-39,test,4,2,74.05,"Short, Comedy",live action
+tt0025455,The Man from Utah,1934,816,drama,1928-39,test,12,6,308.1,"Drama, Western",live action
+tt0035092,Mr. Wise Guy,1942,845,comedy,1940-59,test,9,5,123.94,Comedy,live action
+tt0042524,The Great Rupert,1950,854,comedy,1940-59,test,12,9,350.81,"Comedy, Family",live action
+tt0044925,Mother Riley Meets the Vampire,1952,869,comedy,1940-59,test,12,10,214.32,"Comedy, Horror",live action
+tt0038346,Behind Green Lights,1946,897,drama,1940-59,train,12,6,428.1,"Drama, Film-Noir, Mystery, Romance",live action
+tt0032703,Li'l Abner,1940,910,comedy,1940-59,train,12,7,195.42,"Comedy, Romance",live action
+tt0022961,The Greeks Had a Word for Them,1932,917,comedy,1928-39,train,3,2,47.33,Comedy,live action
+tt0025472,Marie Galante,1934,922,drama,1928-39,train,12,7,270.16999999999996,"Drama, Romance, Thriller",live action
+tt0028509,Windbag the Sailor,1936,923,comedy,1928-39,train,3,3,47.33,Comedy,live action
+tt0284688,The Charlie Chaplin Festival,1941,929,comedy,1940-59,train,12,6,1239.29,Comedy,live action
+tt0033435,Broadway Limited,1941,930,comedy,1940-59,train,11,5,198.95,"Comedy, Romance",live action
+tt0040966,Who Killed 'Doc' Robbin?,1948,937,comedy,1940-59,train,8,6,146.05,"Comedy, Crime, Family, Mystery",live action
+tt0043721,The Lady Says No,1951,942,comedy,1940-59,train,12,11,303.45,"Comedy, Romance",live action
+tt0043603,The Groom Wore Spurs,1951,967,comedy,1940-59,train,12,9,306.65,Comedy,live action
+tt0037607,Colonel Effingham's Raid,1946,971,comedy,1940-59,train,5,5,64.46,Comedy,live action
+tt0037871,Die letzte Chance,1945,972,drama,1940-59,train,12,8,211.74,"Drama, War",live action
+tt0034636,The Dark Tower,1943,974,drama,1940-59,train,12,7,312.9,"Drama, Thriller",live action
+tt0036356,The Silver Fleet,1943,979,drama,1940-59,train,12,7,373.7,"Drama, War",live action
+tt0021377,Sin Takes a Holiday,1930,987,comedy,1928-39,train,10,5,250.97,"Comedy, Romance",live action
+tt0021287,Reaching for the Moon,1930,988,comedy,1928-39,train,6,4,105.07,"Comedy, Romance",live action
+tt0022149,Millie,1931,990,drama,1928-39,train,12,7,285.85,"Drama, Romance",live action
+tt0042182,The Admiral Was a Lady,1950,999,comedy,1940-59,train,5,5,82.53,"Comedy, Romance",live action
+tt0032566,Half a Sinner,1940,1005,comedy,1940-59,train,3,3,48.629999999999995,"Adventure, Comedy, Mystery",live action
+tt0034173,Shadows on the Stairs,1941,1010,drama,1940-59,train,12,6,243.59,"Crime, Drama, Film-Noir, Mystery, Romance, Thriller",live action
+tt0040009,Yi jiang chun shui xiang dong liu,1947,1012,drama,1940-59,train,12,7,417.07,"Drama, War",live action
+tt0023243,Mr. Robinson Crusoe,1932,1015,comedy,1928-39,train,12,7,452.29,"Action, Adventure, Comedy, Family, Romance",live action
+tt0026819,One Frightened Night,1935,1021,comedy,1928-39,train,5,4,73.72,"Comedy, Mystery",live action
+tt0027562,Earthworm Tractors,1936,1022,comedy,1928-39,train,6,5,107.97,Comedy,live action
+tt0030625,Prison Break,1938,1025,drama,1928-39,train,12,9,218.16,"Crime, Drama, Thriller",live action
+tt0034486,Baby Face Morgan,1942,1050,comedy,1940-59,train,3,2,49.57,"Comedy, Crime, Romance",live action
+tt0021134,The Medicine Man,1930,1063,comedy,1928-39,train,3,2,46.54,"Comedy, Romance",live action
+tt0028662,A Bride for Henry,1937,1072,comedy,1928-39,train,6,2,143.64,"Adventure, Comedy, Romance",live action
+tt0040432,Here Comes Trouble,1948,1095,comedy,1940-59,train,5,3,67.0,Comedy,live action
+tt0039503,"It's a Joke, Son!",1947,1097,comedy,1940-59,train,9,5,155.28,Comedy,live action
+tt0037530,Bedside Manner,1945,1101,comedy,1940-59,train,11,6,166.48,Comedy,live action
+tt0036743,Dark Mountain,1944,1105,drama,1940-59,train,12,11,187.76,"Crime, Drama, Film-Noir, Mystery, Romance",live action
+tt0035480,Two Weeks to Live,1943,1108,comedy,1940-59,train,7,4,121.55,"Action, Comedy",live action
+tt0034538,Bombs Over Burma,1942,1113,drama,1940-59,train,12,6,410.03,"Adventure, Drama, Thriller, War",live action
+tt0020966,Her Man,1930,1120,drama,1928-39,train,12,7,189.51,"Crime, Drama, Romance",live action
+tt0035152,One Thrilling Night,1942,1146,comedy,1940-59,train,4,3,49.43,"Comedy, Mystery",live action
+tt0036423,Nazty Nuisance,1943,1148,comedy,1940-59,train,6,2,109.4,"Action, Adventure, Comedy, Fantasy, War",live action
+tt0035453,Tomorrow We Live,1942,1149,drama,1940-59,train,12,10,220.08,"Action, Crime, Drama",live action
+tt0039582,Lost Honeymoon,1947,1151,comedy,1940-59,train,12,8,215.92000000000002,Comedy,live action
+tt0039897,Things Happen at Night,1948,1153,comedy,1940-59,train,5,2,75.32,"Comedy, Horror",live action
+tt0040590,Million Dollar Weekend,1948,1154,drama,1940-59,train,12,6,459.44,"Crime, Drama, Film-Noir",live action
+tt0028568,All Over Town,1937,1160,comedy,1928-39,train,4,3,54.36,Comedy,live action
+tt0029764,When's Your Birthday?,1937,1167,comedy,1928-39,train,3,3,43.34,"Comedy, Sport",live action
+tt0026919,Red Salute,1935,1181,comedy,1928-39,train,6,3,165.72,Comedy,live action
+tt0029486,The Riders of the Whistling Skull,1937,1195,drama,1928-39,train,12,10,327.15,"Drama, Western",live action
+tt0023669,War Babies,1932,1206,comedy,1928-39,train,10,3,144.88,"Short, Comedy, Family, War",live action
+tt0028511,Winterset,1936,1224,drama,1928-39,train,12,8,345.39,"Crime, Drama, Mystery, Romance, Thriller",live action
+tt0029207,The Mandarin Mystery,1936,1225,comedy,1928-39,train,6,4,135.96,"Comedy, Crime, Film-Noir, Mystery, Romance",live action
+tt0028945,"Good Morning, Boys!",1937,1227,comedy,1928-39,train,10,7,153.35,Comedy,live action
+tt0030231,Hey! Hey! U.S.A!,1938,1228,comedy,1928-39,train,4,4,60.76,Comedy,live action
+tt0034183,Sheriff of Tombstone,1941,1236,drama,1940-59,train,12,6,231.6,"Drama, Western",live action
+tt0033739,I Thank You,1941,1238,comedy,1940-59,train,12,8,259.1,Comedy,live action
+tt0034488,Back-Room Boy,1942,1239,comedy,1940-59,train,10,6,139.27,"Comedy, Mystery",live action
+tt0039023,They Made Me a Killer,1946,1240,drama,1940-59,train,12,9,335.45,"Crime, Drama, Film-Noir, Thriller",live action
+tt0037960,Midnight Manhunt,1945,1243,comedy,1940-59,train,12,10,272.58,"Comedy, Crime, Mystery",live action
+tt0034959,Lady Gangster,1942,1244,drama,1940-59,train,12,11,332.42,"Crime, Drama, Film-Noir",live action
+tt0036368,So This Is Washington,1943,1257,comedy,1940-59,train,3,3,37.41,Comedy,live action
+tt0037446,Waterfront,1944,1259,drama,1940-59,train,12,8,173.0,"Crime, Drama, Romance, Thriller, War",live action
+tt0040868,"Texas, Brooklyn & Heaven",1948,1268,comedy,1940-59,train,12,9,240.71,"Comedy, Romance",live action
+tt0043043,Three Husbands,1950,1274,comedy,1940-59,train,7,6,96.74000000000001,Comedy,live action
+tt0044067,St. Benny the Dip,1951,1291,comedy,1940-59,train,12,8,251.27,"Comedy, Crime",live action
+tt0023424,The Savage Girl,1932,1319,comedy,1928-39,train,4,2,92.93,"Adventure, Comedy",live action
+tt0028836,Escape by Night,1937,1333,drama,1928-39,train,12,8,345.69,"Action, Adventure, Crime, Drama, Romance",live action
+tt0027727,Hearts in Bondage,1936,1341,drama,1928-39,train,12,8,223.28,"Drama, History, Romance, War",live action
+tt0027377,The Bold Caballero,1936,1345,drama,1928-39,train,12,9,447.32,"Drama, Western",live action
+tt0028732,"Come on, Cowboys",1937,1346,drama,1928-39,train,12,9,191.28,"Drama, Western",live action
+tt0030614,The Port of Missing Girls,1938,1353,drama,1928-39,train,12,5,363.63,Drama,live action
+tt0032511,Gasbags,1941,1361,comedy,1940-59,train,5,4,68.43,"Adventure, Comedy",live action
+tt0034863,Holt of the Secret Service,1941,1365,drama,1940-59,train,12,12,228.38,Drama,live action
+tt0036741,Dangerous Passage,1944,1367,drama,1940-59,train,12,6,266.95,"Drama, Film-Noir",live action
+tt0038055,Scared Stiff,1945,1368,comedy,1940-59,train,12,8,459.31,"Mystery, Comedy",live action
+tt0035220,Private Snuffy Smith,1942,1371,comedy,1940-59,train,3,2,37.9,"Comedy, Romance, War",live action
+tt0036774,Double Exposure,1944,1381,comedy,1940-59,train,12,7,241.05,"Comedy, Crime, Mystery, Romance",live action
+tt0039451,Heading for Heaven,1947,1387,comedy,1940-59,train,3,2,59.019999999999996,Comedy,live action
+tt0025075,The Beast of Borneo,1934,1413,drama,1928-39,train,12,5,208.69,"Drama, Horror",live action
+tt0029488,Riding on Air,1937,1431,comedy,1928-39,train,3,3,47.33,"Action, Adventure, Comedy, Crime, Romance",live action
+tt0028876,Fit for a King,1937,1432,comedy,1928-39,train,3,3,71.65,"Comedy, Romance",live action
+tt0029102,Lady Behave!,1937,1434,comedy,1928-39,train,10,4,189.35999999999999,"Comedy, Romance",live action
+tt0029961,Call of the Yukon,1938,1435,drama,1928-39,train,12,10,299.14,"Action, Adventure, Drama, Romance, Western",live action
+tt0030694,Romance on the Run,1938,1436,comedy,1928-39,train,8,5,176.26,"Adventure, Comedy, Crime",live action
+tt0032602,Hold That Woman!,1940,1439,comedy,1940-59,train,3,2,35.17,"Comedy, Crime, Romance",live action
+tt0032417,Dreaming Out Loud,1940,1440,comedy,1940-59,train,12,6,310.32,Comedy,live action
+tt0035051,So's Your Aunt Emma!,1942,1442,comedy,1940-59,train,11,4,202.64,"Action, Comedy, Crime",live action
+tt0034943,King Arthur Was a Gentleman,1942,1443,comedy,1940-59,train,9,5,156.26,Comedy,live action
+tt0041918,State Department: File 649,1949,1449,drama,1940-59,train,12,9,522.82,"Action, Adventure, Drama, Romance, Thriller, War",live action
+tt0039816,Seven Were Saved,1947,1452,drama,1940-59,train,12,10,308.74,"Adventure, Drama, Thriller",live action
+tt0038926,The Shadow Returns,1946,1455,comedy,1940-59,train,7,4,122.66,"Comedy, Crime, Mystery",live action
+tt0037121,The Navy Way,1944,1462,drama,1940-59,train,12,6,382.32,"Drama, War",live action
+tt0037388,The Town Went Wild,1944,1466,comedy,1940-59,train,12,8,192.39000000000001,"Comedy, Romance",live action
+tt0030460,Moonlight Sonata,1937,1469,drama,1928-39,train,12,6,474.66999999999996,"Romance, Drama",live action
+tt0022470,Ten Nights in a Bar-Room,1931,1476,drama,1928-39,train,12,10,259.14,"Drama, Romance",live action
+tt0033827,Let's Go Collegiate,1941,1495,comedy,1940-59,train,9,4,135.12,Comedy,live action
+tt0033646,The Gang's All Here,1941,1498,comedy,1940-59,train,4,2,49.239999999999995,"Action, Adventure, Comedy, Mystery",live action
+tt0033696,Hay Foot,1942,1501,comedy,1940-59,train,4,3,95.17,Comedy,live action
+tt0036093,Lady from Chungking,1942,1503,drama,1940-59,train,12,6,266.78,"Drama, War",live action
+tt0033379,The Bashful Bachelor,1942,1505,comedy,1940-59,train,5,4,126.05000000000001,Comedy,live action
+tt0029853,Alf's Button Afloat,1938,1525,comedy,1928-39,train,12,5,301.68,Comedy,live action
+tt0030565,Peck's Bad Boy with the Circus,1938,1528,drama,1928-39,train,12,8,223.9,"Drama, Romance",live action
+tt0025762,Sensation Hunters,1933,1536,drama,1928-39,train,12,7,256.41,Drama,live action
+tt0029472,Red Lights Ahead,1936,1576,comedy,1928-39,train,3,2,63.17999999999999,"Comedy, Family",live action
+tt0034831,"Harvard, Here I Come!",1941,1593,comedy,1940-59,train,4,3,74.37,"Adventure, Comedy, Romance",live action
+tt0039782,Rolling Home,1946,1607,drama,1940-59,train,12,8,307.90999999999997,"Drama, Romance, Western",live action
+tt0030484,The Mysterious Rider,1938,1631,drama,1928-39,train,12,9,260.89,"Drama, Western",live action
+tt0044853,Love Island,1952,1634,comedy,1940-59,train,12,9,240.07,"Comedy, Romance",live action
+tt0027384,The Border Patrolman,1936,1655,comedy,1928-39,train,7,5,113.7,"Comedy, Mystery, Thriller",live action
+tt0029462,Range Defenders,1937,1660,drama,1928-39,train,12,8,170.63,"Drama, Western",live action
+tt0029266,Mr. Boggs Steps Out,1938,1662,comedy,1928-39,train,4,3,79.34,"Comedy, Romance",live action
+tt0035425,Texas to Bataan,1942,1679,drama,1940-59,train,12,5,224.54,"Drama, War, Western",live action
+tt0039020,That Brennan Girl,1946,1693,drama,1940-59,train,12,9,193.03,"Drama, Romance",live action
+tt0020602,Woman to Woman,1929,1720,drama,1928-39,train,12,8,507.34999999999997,"Drama, Romance, War",live action
+tt0032361,The Courageous Dr. Christian,1940,1733,drama,1940-59,train,12,6,275.78,Drama,live action
+tt0032980,Remedy for Riches,1940,1736,comedy,1940-59,train,10,6,189.35999999999999,"Comedy, Romance",live action
+tt0034089,Reg'lar Fellers,1941,1741,comedy,1940-59,train,12,8,209.67,"Adventure, Comedy, Crime",live action
+tt0034854,Hillbilly Blitzkrieg,1942,1745,comedy,1940-59,train,5,4,60.599999999999994,"Comedy, Romance, War",live action
+tt0035454,Too Many Women,1942,1749,comedy,1940-59,train,3,2,64.63000000000001,Comedy,live action
+tt0165696,Convicts at Large,1938,1775,drama,1928-39,train,12,2,244.7,Drama,live action
+tt0029627,"Swing It, Sailor!",1938,1778,comedy,1928-39,train,9,3,130.96,"Adventure, Comedy",live action
+tt0025477,Fétiche,1933,383,drama,1928-39,train,4,1,139.18,"Animation, Short, Adventure, Drama, Family, Fantasy, Horror",animation
+tt0035774,Daffy - The Commando,1943,397,comedy,1940-59,train,4,1,60.120000000000005,"Animation, Short, Comedy, Family, War",animation
+tt0031213,A Day at the Zoo,1939,398,comedy,1928-39,train,4,3,53.89,"Animation, Short, Adventure, Comedy, Family",animation
+tt0035861,Falling Hare,1943,401,comedy,1940-59,train,4,2,57.09,"Animation, Short, Adventure, Comedy, Family, Horror, War",animation
+tt0034756,Fresh Hare,1942,403,comedy,1940-59,train,3,1,41.42,"Family, Animation, Short, Comedy",animation
+tt0030300,Jungle Jitters,1938,410,comedy,1928-39,train,4,3,49.73,"Family, Animation, Short, Comedy",animation
+tt0024285,The Mad Doctor,1933,411,comedy,1928-39,train,6,2,87.15,"Animation, Short, Adventure, Comedy, Family, Horror",animation
+tt0036508,Wackiki Wabbit,1943,423,comedy,1940-59,train,7,3,99.62,"Animation, Short, Adventure, Comedy, Family",animation
+tt0031401,Hamateur Night,1939,424,comedy,1928-39,train,7,3,101.86,"Animation, Short, Adventure, Comedy, Family",animation
+tt0036446,Tokio Jokio,1943,430,comedy,1940-59,train,3,3,38.22,"Animation, Short, Comedy, Family, War",animation
+tt0034631,Daffy's Southern Exposure,1942,432,comedy,1940-59,train,3,3,54.69,"Family, Animation, Short, Comedy",animation
+tt0034046,Porky's Ant,1941,433,comedy,1940-59,train,12,1,251.1,"Animation, Family, Short, Comedy",animation
+tt0151893,Pantry Panic,1941,434,comedy,1940-59,train,3,3,44.13,"Animation, Short, Comedy, Family",animation
+tt0036546,Yankee Doodle Daffy,1943,435,comedy,1940-59,train,3,2,47.67,"Animation, Family, Short, Comedy",animation
+tt0035557,Who's Who in the Zoo,1942,436,comedy,1940-59,train,4,3,52.760000000000005,"Animation, Family, Short, Comedy",animation
+tt0022584,Yodeling Yokels,1931,437,comedy,1928-39,train,3,1,58.550000000000004,"Animation, Family, Short, Comedy",animation
+tt0034376,"We, the Animals - Squeak!",1941,438,comedy,1940-59,train,3,2,41.56999999999999,"Animation, Short, Comedy, Family, Talk-Show",animation
+tt0034752,Fox Pop,1942,441,comedy,1940-59,train,4,3,48.45,"Family, Short, Comedy, Animation",animation
+tt0032190,Ali-Baba Bound,1940,446,comedy,1940-59,train,4,1,75.99,"Family, Animation, Short, Comedy",animation
+tt0021590,Ain't Nature Grand!,1930,447,comedy,1928-39,train,12,2,201.35,"Animation, Short, Comedy, Family",animation
+tt0031083,Bars and Stripes Forever,1939,449,comedy,1928-39,train,4,2,52.46,"Animation, Short, Adventure, Comedy, Family",animation
+tt0031869,Robin Hood Makes Good,1939,450,comedy,1928-39,train,3,2,51.81,"Animation, Short, Adventure, Comedy, Family",animation
+tt0034050,Porky's Preview,1941,451,comedy,1940-59,train,4,2,74.52,"Animation, Family, Short, Comedy",animation
+tt0034051,Porky's Prize Pony,1941,453,comedy,1940-59,train,4,2,52.29,"Animation, Family, Short, Comedy",animation
+tt0029427,Porky's Garden,1937,454,comedy,1928-39,train,3,3,40.63,"Animation, Family, Short, Comedy",animation
+tt0034049,Porky's Pooch,1941,456,comedy,1940-59,train,4,2,57.75,"Animation, Family, Short, Comedy",animation
+tt0034048,Porky's Midnight Matinee,1941,457,comedy,1940-59,train,9,1,184.25,"Animation, Family, Short, Comedy",animation
+tt0035203,Porky's Pastry Pirates,1942,458,comedy,1940-59,train,6,3,105.56,"Animation, Family, Short, Comedy",animation
+tt0033707,The Henpecked Duck,1941,461,comedy,1940-59,train,3,2,70.07000000000001,"Family, Animation, Short, Comedy",animation
+tt0033724,Hollywood Steps Out,1941,462,comedy,1940-59,train,3,1,61.260000000000005,"Family, Animation, Short, Comedy",animation
+tt0031376,Gold Rush Daze,1939,464,comedy,1928-39,train,3,2,56.459999999999994,"Animation, Short, Comedy, Family, Western",animation
+tt0032426,The Early Worm Gets the Bird,1940,468,comedy,1940-59,train,3,2,43.019999999999996,"Family, Animation, Short, Comedy",animation
+tt0033605,Fire Cheese,1941,474,comedy,1940-59,train,8,3,138.18,"Animation, Short, Comedy",animation
+tt0032667,King for a Day,1940,476,comedy,1940-59,train,4,2,57.56,"Animation, Comedy, Short, Family",animation
+tt0033326,All's Well,1941,477,comedy,1940-59,train,6,3,88.9,"Animation, Short, Comedy",animation
+tt0033643,Gabby Goes Fishing,1941,479,comedy,1940-59,train,5,3,68.11,"Animation, Comedy, Short, Family",animation
+tt0033767,It's a Hap-Hap-Happy Day,1941,480,comedy,1940-59,train,4,1,162.05,"Animation, Short, Comedy, Family",animation
+tt0141654,Neptune Nonsense,1936,496,comedy,1928-39,train,7,2,100.58,"Animation, Short, Adventure, Comedy, Family",animation
+tt0040871,There's Good Boos To-Night,1948,498,comedy,1940-59,train,7,4,105.38,"Animation, Short, Comedy, Family, Fantasy",animation
+tt0031199,Customers Wanted,1939,502,comedy,1928-39,train,3,2,36.3,"Animation, Short, Comedy, Family, Romance",animation
+tt0152431,Shuteye Popeye,1952,505,comedy,1940-59,train,3,3,39.18,"Animation, Family, Comedy, Short",animation
+tt0149860,Big Bad Sindbad,1952,506,comedy,1940-59,train,3,3,49.25,"Animation, Comedy, Short, Family",animation
+tt0149666,Ancient Fistory,1953,507,comedy,1940-59,train,5,2,79.47999999999999,"Animation, Short, Comedy, Family, Romance",animation
+tt0152933,Taxi-Turvy,1954,510,comedy,1940-59,train,5,3,81.4,"Animation, Short, Comedy, Family, Romance",animation
+tt0149956,Bride and Gloom,1954,511,comedy,1940-59,train,6,1,71.94,"Animation, Short, Comedy, Family",animation
+tt0150648,Fright to the Finish,1954,513,comedy,1940-59,train,4,4,56.45,"Animation, Short, Comedy, Family, Romance",animation
+tt0150765,Gopher Spinach,1954,514,comedy,1940-59,train,4,2,54.36,"Animation, Comedy, Short, Family",animation
+tt0152078,Private Eye Popeye,1954,515,comedy,1940-59,train,8,2,120.91999999999999,"Animation, Short, Comedy, Crime, Family, Mystery",animation
+tt0151064,Insect to Injury,1956,519,comedy,1940-59,train,3,3,39.35,"Animation, Comedy, Short, Family",animation
+tt0151006,I Don't Scare,1956,520,comedy,1940-59,train,6,2,69.87,"Animation, Short, Comedy, Family, Romance",animation
+tt0150853,A Haul in One,1956,521,comedy,1940-59,train,3,2,41.57,"Animation, Short, Comedy, Family, Romance",animation
+tt0151908,Parlez Vous Woo,1956,522,comedy,1940-59,train,4,2,66.52,"Animation, Short, Comedy, Family, Romance",animation
+tt0150233,The Crystal Brawl,1957,523,comedy,1940-59,train,7,2,117.24,"Animation, Short, Comedy, Family, Romance",animation
+tt0152566,Spooky Swabs,1957,524,comedy,1940-59,train,3,3,42.53,"Animation, Short, Comedy, Family, Fantasy, Romance",animation
+tt0023799,Betty Boop's Crazy Inventions,1933,526,comedy,1928-39,train,5,3,72.78,"Animation, Short, Comedy, Family",animation
+tt0027353,Betty Boop and the Little King,1936,527,comedy,1928-39,train,4,2,67.01,"Animation, Short, Comedy, Family",animation
+tt0029415,Popeye the Sailor Meets Ali Baba's Forty Thieves,1937,757,comedy,1928-39,test,5,4,81.23,"Animation, Short, Adventure, Comedy, Family",animation
+tt0034913,Japoteurs,1942,764,drama,1940-59,test,3,1,46.22,"Animation, Short, Action, Adventure, Drama, Family, Fantasy, Sci-Fi, War",animation
+tt0028492,Westward Whoa,1936,791,comedy,1928-39,test,6,2,88.6,"Animation, Short, Comedy, Family, Western",animation
+tt0037582,Casper the Friendly Ghost,1945,846,comedy,1940-59,test,4,2,61.25,"Animation, Short, Comedy, Family, Fantasy",animation
+tt0167901,Donald's Decision,1942,1040,comedy,1940-59,train,3,2,41.25,"Animation, Short, Comedy",animation
+tt0027446,Christmas Comes But Once a Year,1936,1048,comedy,1928-39,train,4,3,69.25,"Animation, Short, Comedy, Family",animation
+tt0239854,Pérák a SS,1946,1187,comedy,1940-59,train,10,4,184.09,"Animation, Short, Comedy, War",animation
+tt0152571,Spree Lunch,1957,1191,comedy,1940-59,train,3,2,64.28999999999999,"Animation, Short, Comedy, Family",animation
+tt0151730,Nearlyweds,1957,1548,comedy,1940-59,train,3,3,43.17,"Animation, Short, Comedy, Family, Romance",animation
+tt0406934,The Limejuice Mystery or Who Spat in Grandfather's Porridge?,1930,1552,comedy,1928-39,train,5,3,74.03999999999999,"Animation, Comedy, Mystery, Short",animation
+tt0025748,The Scarlet Pimpernel,1934,70,drama,1928-39,train,10,5,185.2,"Adventure, Drama",live action
+tt0022879,A Farewell to Arms,1932,101,drama,1928-39,train,12,10,304.07,"Drama, Romance, War",live action
+tt0042286,Broken Arrow,1950,184,drama,1940-59,train,12,9,320.58,"Drama, Romance, Western",live action
+tt0043895,The Painted Hills,1951,214,drama,1940-59,train,12,11,371.46,"Drama, Family, Western",live action
+tt0045551,Beneath the 12-Mile Reef,1953,258,drama,1940-59,train,12,10,832.51,"Adventure, Drama",live action
+tt0043885,Only the Valiant,1951,260,drama,1940-59,train,12,10,247.43,"Drama, Western",live action
+tt0046969,The Fast and the Furious,1954,287,drama,1940-59,train,12,10,360.75,"Crime, Drama, Film-Noir, Mystery, Romance, Thriller",live action
+tt0042707,The Man Who Cheated Himself,1950,304,drama,1940-59,train,12,11,214.98,"Crime, Drama, Film-Noir, Mystery",live action
+tt0052862,The St. Louis Bank Robbery,1959,305,drama,1940-59,train,12,10,252.07999999999998,"Crime, Drama, Thriller",live action
+tt0028331,Sweeney Todd: The Demon Barber of Fleet Street,1936,321,drama,1928-39,train,4,2,77.08,"Crime, Drama, Horror",live action
+tt0034734,The First of the Few,1942,325,drama,1940-59,train,12,10,303.43,"Adventure, Biography, Drama, War",live action
+tt0042249,The Big Lift,1950,554,drama,1940-59,train,12,9,207.92000000000002,"Drama, War",live action
+tt0046672,"20,000 Leagues Under the Sea",1954,573,drama,1940-59,train,12,6,597.4,"Adventure, Drama, Family, Fantasy, Sci-Fi",live action
+tt0045436,The Quatermass Experiment,1953,589,drama,1940-59,train,4,4,86.21000000000001,"Drama, Sci-Fi, Horror, Thriller",live action
+tt0043655,The Hoodlum,1951,641,drama,1940-59,train,12,9,293.83,"Crime, Drama, Film-Noir",live action
+tt0047189,Long John Silver,1954,678,drama,1940-59,train,12,11,523.14,"Action, Adventure, Drama, Family",live action
+tt0041187,Blonde Ice,1948,840,drama,1940-59,test,12,11,238.94,"Crime, Drama, Film-Noir, Romance",live action
+tt0049621,Please Murder Me!,1956,855,drama,1940-59,test,12,7,270.77,"Crime, Drama, Film-Noir, Thriller",live action
+tt0049857,Time Table,1956,873,drama,1940-59,test,12,9,210.46,"Crime, Drama, Film-Noir, Mystery",live action
+tt0053850,Gangster Story,1959,882,drama,1940-59,test,12,7,263.75,"Crime, Drama, Thriller",live action
+tt0045605,Captain Scarlett,1952,944,drama,1940-59,train,12,9,277.68,"Adventure, Drama",live action
+tt0049335,Hot Rod Girl,1956,945,drama,1940-59,train,12,7,262.98,"Action, Drama, Romance",live action
+tt0033853,Love on the Dole,1941,1009,drama,1940-59,train,12,7,543.02,Drama,live action
+tt0028755,Damaged Lives,1933,1173,drama,1928-39,train,12,5,243.59,Drama,live action
+tt0029319,Non-Stop New York,1937,1216,drama,1928-39,train,10,7,203.78,"Crime, Drama, Romance, Thriller",live action
+tt0049932,Walk the Dark Street,1956,1287,drama,1940-59,train,11,6,196.56,"Crime, Drama, Film-Noir, Thriller",live action
+tt0028140,Prison Shadows,1936,1409,drama,1928-39,train,8,5,99.46,"Crime, Drama",live action
+tt0029112,Larceny on the Air,1937,1429,drama,1928-39,train,4,4,52.44,"Action, Crime, Drama, Film-Noir, Romance, Thriller",live action
+tt0394561,Family Theatre: Hill Number One: A Story of Faith and Inspiration,1951,1486,drama,1940-59,train,12,7,176.07,Drama,live action
+tt0023646,Uptown New York,1932,1535,drama,1928-39,train,6,5,185.73,"Drama, Romance",live action
+tt0024564,Sing Sinner Sing,1933,1557,drama,1928-39,train,8,5,118.51,"Drama, Romance",live action
+tt0033688,Hard Guy,1941,1591,drama,1940-59,train,5,3,63.8,"Crime, Drama",live action
+tt0048902,Teenage Thunder,1957,1706,drama,1940-59,train,12,9,256.39,Drama,live action
+tt0039181,Bells of San Fernando,1947,1711,drama,1940-59,train,11,8,232.42,"Drama, History, Western",live action
+tt0712598,Studio One: There Was a Crooked Man,1950,1725,drama,1940-59,train,8,6,161.56,Drama,live action
+tt0031119,Boys' Reformatory,1939,1727,drama,1928-39,train,3,1,55.5,Drama,live action
+tt0033088,Spellbound,1941,1743,drama,1940-59,train,7,4,132.92000000000002,"Drama, Horror",live action
+tt0023641,Unholy Love,1932,1783,drama,1928-39,train,10,5,274.65000000000003,Drama,live action
+tt0025562,Night Alarm,1934,1790,drama,1928-39,train,3,2,51.83,"Drama, Romance",live action
+tt0036241,The Outlaw,1943,102,drama,1940-59,train,12,10,415.13,"Drama, Western",live action
+tt0048347,The Man with the Golden Arm,1955,113,drama,1940-59,train,12,10,349.06,"Crime, Drama, Romance",live action
+tt0038988,The Strange Love of Martha Ivers,1946,134,drama,1940-59,train,12,9,333.38,"Drama, Film-Noir, Romance",live action
+tt0047878,The Big Combo,1955,136,drama,1940-59,train,12,11,333.87,"Crime, Drama, Film-Noir, Thriller",live action
+tt0044013,The Second Woman,1950,228,drama,1940-59,train,12,9,287.28,"Drama, Film-Noir, Mystery, Romance",live action
+tt0020620,Abraham Lincoln,1930,240,drama,1928-39,train,7,4,194.35999999999999,"Biography, Drama, War",live action
+tt0039698,The Perils of Pauline,1947,263,drama,1940-59,train,12,8,263.6,"Drama, Romance",live action
+tt0042274,Borderline,1950,295,drama,1940-59,train,12,8,341.36,"Crime, Drama, Film-Noir, Thriller",live action
+tt0049922,The Violent Years,1956,307,drama,1940-59,train,12,9,327.58,"Crime, Drama, Film-Noir",live action
+tt0043041,Three Came Home,1950,310,drama,1940-59,train,12,9,208.73,"Drama, War",live action
+tt0039515,Johnny O'Clock,1947,311,drama,1940-59,train,12,8,375.64,"Crime, Drama, Film-Noir, Thriller",live action
+tt0047207,Mambo,1954,386,drama,1940-59,train,5,1,86.84,Drama,live action
+tt0037515,And Then There Were None,1945,392,drama,1940-59,train,8,7,132.91,"Crime, Drama, Mystery, Thriller",live action
+tt0039320,Dick Tracy Meets Gruesome,1947,546,drama,1940-59,train,10,6,136.09,"Action, Crime, Drama, Mystery, Thriller",live action
+tt0035958,'Gung Ho!': The Story of Carlson's Makin Island Raiders,1943,552,drama,1940-59,train,7,5,114.51,"Drama, History, War",live action
+tt0034891,In Which We Serve,1942,553,drama,1940-59,train,12,9,250.93,"Drama, War",live action
+tt0044420,The Big Trees,1952,563,drama,1940-59,train,12,7,206.81,"Drama, Western",live action
+tt0046829,Carnival Story,1954,671,drama,1940-59,train,12,10,364.27,Drama,live action
+tt0035612,The Adventures of Tartu,1943,696,drama,1940-59,train,3,3,48.46,"Drama, Romance, Thriller, War",live action
+tt0025699,Randy Rides Alone,1934,817,drama,1928-39,test,6,4,111.47,"Action, Drama, Mystery, Romance, Western",live action
+tt0034242,Sundown,1941,838,drama,1940-59,test,12,8,284.42,"Drama, War",live action
+tt0039101,Whistle Stop,1946,841,drama,1940-59,test,12,7,242.79999999999998,"Crime, Drama, Film-Noir",live action
+tt0043590,Go for Broke!,1951,851,drama,1940-59,test,12,5,208.07,"Drama, History, War",live action
+tt0049900,Uchûjin Tôkyô ni arawaru,1956,867,drama,1940-59,test,11,9,169.02,"Drama, Sci-Fi",live action
+tt0035614,Aerial Gunner,1943,953,drama,1940-59,train,7,3,126.52000000000001,Drama,live action
+tt0041865,Wild Weed,1949,968,drama,1940-59,train,12,9,447.65999999999997,Drama,live action
+tt0042515,Good-Time Girl,1948,1014,drama,1940-59,train,12,10,319.3,"Crime, Drama",live action
+tt0037811,Identity Unknown,1945,1102,drama,1940-59,train,12,12,258.63,"Drama, Romance, War",live action
+tt0035692,Border Patrol,1943,1109,drama,1940-59,train,7,4,114.02,"Drama, Western",live action
+tt0040779,Shed No Tears,1948,1155,drama,1940-59,train,12,7,362.33,"Crime, Drama, Film-Noir, Mystery, Romance",live action
+tt0024663,The Three Musketeers,1933,1207,drama,1928-39,train,9,7,115.62,"Action, Adventure, Drama, Mystery, Thriller, War",live action
+tt0029799,The Wrong Road,1937,1214,drama,1928-39,train,10,7,226.97,"Action, Crime, Drama, Romance",live action
+tt0043523,The Fat Man,1951,1273,drama,1940-59,train,12,8,266.8,"Crime, Drama, Film-Noir, Thriller",live action
+tt0043397,Chained for Life,1952,1276,drama,1940-59,train,12,10,579.33,"Crime, Drama, Film-Noir",live action
+tt0052538,Agi Murad il diavolo bianco,1959,1298,drama,1940-59,train,12,7,366.68,"Action, Adventure, Drama, History, War",live action
+tt0026259,Danger Ahead,1935,1316,drama,1928-39,train,8,3,208.57999999999998,"Action, Drama, Crime",live action
+tt0031068,Back Door to Heaven,1939,1331,drama,1928-39,train,12,9,290.14,"Crime, Drama",live action
+tt0029812,Youth on Parole,1937,1350,drama,1928-39,train,12,8,239.43,"Crime, Drama, Romance",live action
+tt0029945,Breaking the Ice,1938,1355,drama,1928-39,train,12,9,403.78,Drama,live action
+tt0033469,City of Missing Girls,1941,1362,drama,1940-59,train,4,2,78.06,"Crime, Drama, Mystery",live action
+tt0033757,Inspector Hornleigh Goes to It,1941,1364,drama,1940-59,train,9,7,141.69,"Crime, Drama",live action
+tt0038529,Flight to Nowhere,1946,1370,drama,1940-59,train,12,9,247.73,"Crime, Drama, Film-Noir, Mystery, Thriller",live action
+tt0035532,War Dogs,1942,1374,drama,1940-59,train,12,10,209.05,"Action, Adventure, Drama, Romance, War",live action
+tt0029475,Renfrew of the Royal Mounted,1937,1433,drama,1928-39,train,8,5,237.38,"Drama, Western",live action
+tt0030169,Gangs of New York,1938,1468,drama,1928-39,train,7,5,146.51,"Crime, Drama",live action
+tt0044133,Tokyo File 212,1951,1487,drama,1940-59,train,12,11,311.3,"Crime, Drama",live action
+tt0033351,Arizona Bound,1941,1491,drama,1940-59,train,4,3,62.36,"Drama, Western",live action
+tt0025114,The Fighting Trooper,1934,1562,drama,1928-39,train,3,2,50.7,"Drama, Western",live action
+tt0032159,The Zero Hour,1939,1587,drama,1928-39,train,10,7,162.01,"Drama, Romance",live action
+tt0033929,Murder on Lenox Avenue,1941,1590,drama,1940-59,train,12,9,214.0,Drama,live action
+tt0035544,Western Mail,1942,1599,drama,1940-59,train,7,6,86.99,"Drama, Western",live action
+tt0036888,Guns of the Law,1944,1600,drama,1940-59,train,8,3,136.9,"Drama, Western",live action
+tt0052684,I cavalieri del diavolo,1959,1619,drama,1940-59,train,12,7,255.62,"Adventure, Drama",live action
+tt0033898,Melody for Three,1941,1672,drama,1940-59,train,12,7,460.4,Drama,live action
+tt0035464,Trail Riders,1942,1680,drama,1940-59,train,7,4,97.23,"Drama, Western",live action
+tt0050200,Blondin i fara,1957,1700,drama,1940-59,train,12,11,323.14,"Crime, Drama",live action
+tt0028634,Bill Cracks Down,1937,1767,drama,1928-39,train,12,7,259.74,"Action, Drama, Romance",live action
+tt0025921,Twin Husbands,1933,1787,drama,1928-39,train,5,2,85.07,"Crime, Drama",live action
+tt0139491,The Negro Soldier,1944,952,drama,1940-59,train,7,5,123.0,"Documentary, Short, Drama, War",documentary
+tt0040717,The Quiet One,1948,1060,drama,1940-59,train,12,7,206.96,"Documentary, Drama",documentary
+tt0033623,The Forgotten Village,1941,1676,drama,1940-59,train,12,11,460.27,"Documentary, Drama",documentary
+tt0032842,Night Train to Munich,1940,155,drama,1940-59,train,11,6,203.62,"Drama, Romance, Thriller, War",live action
+tt0021056,Lawful Larceny,1930,209,drama,1928-39,train,2,2,56.3,"Drama, Romance",live action
+tt0026481,Hollywood Capers,1935,407,comedy,1928-39,train,2,1,32.3,"Family, Animation, Short, Comedy",animation
+tt0041623,Malice in the Palace,1949,412,comedy,1940-59,train,2,2,32.94,"Comedy, Short",live action
+tt0035527,The Wabbit Who Came to Supper,1942,422,comedy,1940-59,train,2,2,30.7,"Animation, Short, Adventure, Comedy, Family",animation
+tt0036334,Scrap Happy Daffy,1943,444,comedy,1940-59,train,2,2,31.339999999999996,"Animation, Short, Comedy, Family, War",animation
+tt0034254,Swing Cleaning,1941,473,comedy,1940-59,train,2,1,33.58,"Animation, Short, Comedy",animation
+tt0149722,Assault and Flattery,1956,518,comedy,1940-59,train,2,2,35.18,"Animation, Short, Comedy, Family",animation
+tt0043142,Woman on the Run,1950,544,drama,1940-59,train,12,8,295.96,"Crime, Drama, Film-Noir, Thriller",live action
+tt0025681,The Private Life of Don Juan,1934,658,comedy,1928-39,train,2,1,32.620000000000005,"Adventure, Comedy, Romance",live action
+tt0052891,High School Big Shot,1959,863,drama,1940-59,test,10,8,142.64,"Crime, Drama",live action
+tt0053213,The Rebel Set,1959,877,drama,1940-59,test,12,11,249.54,"Crime, Drama",live action
+tt0031124,Bulldog Drummond's Bride,1939,900,comedy,1928-39,train,2,1,46.06,"Action, Adventure, Comedy, Crime, Mystery, Romance",live action
+tt0022788,The Crooked Circle,1932,918,comedy,1928-39,train,2,2,31.02,"Comedy, Mystery",live action
+tt0025747,The Scarlet Letter,1934,921,drama,1928-39,train,5,3,116.62,"Drama, Romance",live action
+tt0044788,Kangaroo,1952,943,drama,1940-59,train,12,10,257.99,"Adventure, Crime, Drama, Western",live action
+tt0034264,Tanks a Million,1941,1143,comedy,1940-59,train,2,1,50.86,"Adventure, Comedy, Romance",live action
+tt0152033,Popeye for President,1956,1190,comedy,1940-59,train,2,2,33.26,"Animation, Short, Comedy, Family",animation
+tt0035448,Today I Hang,1942,1598,drama,1940-59,train,8,5,113.05,"Crime, Drama, Mystery",live action
+tt0029898,Barefoot Boy,1938,1628,drama,1928-39,train,2,2,36.63,"Action, Adventure, Crime, Drama, Mystery",live action
+tt0033526,Desperate Cargo,1941,1737,drama,1940-59,train,1,1,52.47,"Crime, Drama, Romance",live action
+tt0030323,King of the Newsboys,1938,1776,drama,1928-39,train,5,3,93.09,"Crime, Drama, Romance",live action

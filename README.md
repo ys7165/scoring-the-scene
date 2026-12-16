@@ -1,124 +1,103 @@
-# Scoring the Scene: Classifying Film Music by Dramatic Genre
+# Scoring the Scene: comedy vs. drama from film-score audio
 
-Can the dramatic job a film cue was written for be recovered from its audio?
-This project samples film score excerpts from
-[OSSL-v2](https://huggingface.co/datasets/McAuley-Lab/OSSL-v2), controls for
-release era, and tests whether a classifier can predict a film's genre
-(horror / action / romance / comedy) from the sound of its score.
+Camera-ready code for the comedy-vs-drama findings: which musical properties of
+1928–59 film scores distinguish comedies from dramas, and how well nine
+interpretable musical features classify them.
 
-Semester project, Advanced Projects in MIR, NYU Steinhardt, Fall 2026.
+Everything here reproduces the reported results from public data
+([OSSL-v2](https://huggingface.co/datasets/McAuley-Lab/OSSL-v2): public-domain films with
+their music separated from dialogue and effects). All paths are relative to this
+folder, so it runs from anywhere.
 
-## Why the era control matters
+## Quick start
 
-Genre and release decade are badly entangled in the source data: 43% of horror
-films are from 1960 or later against 4.5% of romance, a 22-year gap in median
-year that straddles the shift from optical to magnetic recording. Left alone, a
-classifier can score well by hearing recording age rather than compositional
-choices. The sampling step gives every class an identical era mix so release
-decade cannot predict the label.
+1. Make a Python 3.12 environment and install the pinned packages, with venv:
 
-A control-feature condition (loudness, dynamic range, spectral centroid mean and
-spread, onset rate) tests the same worry from the other side: if those alone predict
-genre, the result is about production style, not music.
+   ```bash
+   cd "scoring-the-scene-(camera-ready)"
+   python3 -m venv .venv && source .venv/bin/activate
+   pip install -r requirements.txt
+   ```
 
-## Pipeline
+   or with conda (needed on Intel Macs, where numba has no pip wheels):
 
-```
-metadata.csv  ->  build_sample.py        ->  sample_films.csv
-sample_films.csv  ->  download_clips.py  ->  clips/ + clips_index.csv
-clips_index.csv   ->  extract_and_classify.py  ->  features.csv, confusion_matrix.png
-features.csv      ->  permutation_test.py      ->  permutation_results.csv
-```
+   ```bash
+   cd "scoring-the-scene-(camera-ready)"
+   conda create -y -p ./.venv python=3.12 && conda activate ./.venv
+   conda install -y -c conda-forge --override-channels numba=0.68.1 llvmlite=0.50.0
+   pip install -r requirements.txt
+   ```
 
-## Run it
+2. Run everything (downloads ~7 GB of audio first):
 
-```bash
-pip install -r requirements.txt
+   ```bash
+   python run_all.py --get-audio
+   ```
 
-curl -L -o data/metadata.csv \
-  https://huggingface.co/datasets/McAuley-Lab/OSSL-v2/resolve/main/metadata.csv
+`run_all.py` without `--get-audio` skips the download (use it once `audio/` is filled).
+The last step compares every reported number (dataset counts and results) with the
+findings and lists any difference.
 
-python3 src/build_sample.py data/metadata.csv
-python3 src/download_clips.py sample_films.csv --dry-run
-python3 src/download_clips.py sample_films.csv --per-genre 4   # pilot
-python3 src/extract_and_classify.py clips_index.csv
-python3 src/permutation_test.py features.csv
-```
+## What each script produces
 
-The pilot fetches about 1 GB. Drop `--per-genre` for the full sample (192 films,
-~10 GB of audio). `build_sample.py` lists the dataset's clips once and caches
-them in `data/clip_listing.csv`.
-
-## Sampling
-
-| Step | Dropped | Left |
+| Script | Description | Output |
 |---|---|---|
-| Films with genre labels in OSSL-v2 | — | 1,812 |
-| Carrying >1 target genre | 268 | |
-| Outside the era bins (pre-1940, 1940–59) | 135 | |
-| Repeat of a film already listed (same IMDb id) | 14 | |
-| Fewer than 3 clips of at least 10 s | 97 | |
-| Era quota: 24 films per genre per era bin | — | 192 films, 48 per genre |
+| `scripts/01_dataset_report.py` | Applies the eligibility rules to the OSSL-v2 metadata, counts eligible and used films per class and era, lists exclusions by reason, and checks that every sample film is eligible | `results/dataset_rules.csv`, `results/dataset_excluded.csv` |
+| `scripts/02_get_audio.py` | Downloads the sample's 3,261 clips from Hugging Face (or copies them from a local folder with `--copy-from`) | `audio/<clip_id>.wav` |
+| `scripts/03_extract_features.py` | Loads each clip (mono, 22.05 kHz, −23 LUFS) and computes the 9 musical features per whole clip and per 10 s window, and the 4 original features per whole clip | `cache/features_*.csv` |
+| `scripts/04_classifier.py` | Logistic regression with 5×5 cross-validation over films: compares the 4 original, 9 musical and 13 combined features (whole clips), and whole clips vs 10 s windows (musical features); film AUC with bootstrap CIs | `results/classifier_feature_sets.csv`, `results/classifier_conditions.csv`, `results/films_*.csv`, `results/weights_*.csv` |
+| `scripts/05_feature_tests.py` | Tests each musical feature on its own: comedy–drama difference adjusted for era (d, 95% CI, HC3 p) | `results/feature_tests.csv` |
+| `scripts/06_feature_weights.py` | Fits all 9 standardized musical features together (plus era) on films; bootstrap CIs for each weight | `results/feature_weights.csv` |
+| `scripts/07_compare_with_reference.py` | Compares every reported number with the original run in `reference_results/` and lists any that differ | `results/comparison_with_reference.csv` |
 
-Evaluation is film-held-out: every clip from a film goes entirely to train or
-entirely to test. Clips from one film share a composer, orchestra and recording
-chain, so a clip-level split would let the model identify the film instead of
-the genre — the album effect (Flexer & Pampalk, 2005) applied to films. Folds
-group by IMDb id rather than `movie_id`, because OSSL-v2 lists some films under
-several `movie_id`s.
+The scripts share the analysis code in `scoring_the_scene/` (paths, audio loading, the two
+feature sets, cross-validation, statistics).
 
-## Results
-
-Full sample: 2,007 clips from 192 films, logistic regression, 5-fold
-film-held-out. The p-values come from 1,000 permutations that shuffle genre
-across whole films within each era bin, so clips from one film stay together.
-
-| Features | Macro-F1 (± SD across folds) | Mean under shuffling | p |
-|---|---|---|---|
-| Control (5 production features) | 0.305 ± 0.033 | 0.235 | 0.002 |
-| Timbral (67 features) | 0.287 ± 0.022 | 0.242 | 0.024 |
-| Both (72 features) | 0.285 ± 0.025 | 0.242 | 0.030 |
-
-All three beat chance, but the effect is small, and adding timbral features
-shows no detectable gain over the control features:
-
-| Gap | Observed | 95% range under shuffling | p |
-|---|---|---|---|
-| Timbral − control | −0.018 | −0.044 to +0.062 | 0.823 |
-| Both − control | −0.019 | −0.044 to +0.057 | 0.837 |
-
-The strongest signal is production style, which survives balancing on era, so
-this sample gives no evidence that genre can be recovered from the music beyond
-how it was recorded. It does not show that no such signal exists: a gain below
-roughly 0.06 would go undetected here, the features are averaged timbre that
-barely capture harmony or melody, and the p-values use one fixed set of folds.
-
-## What's in the repo
-
-`sample_films.csv` and `clips_index.csv` are committed; the audio is not.
-Anyone can regenerate the exact sample from those manifests without
-redistributing copyrighted material. Paths in the committed `clips_index.csv`
-point to `../clips/`, where this run kept its audio; `download_clips.py` rewrites
-them for your own `--out` folder. `permutation_results.csv` holds the score from
-every permutation, and `features.csv` is regenerated by the classifier step.
-
-## Limitations
-
-- All films are pre-1960 public domain, so findings apply to classic-era
-  scoring, not film music generally.
-- 41 of the 192 films predate 1927 (18 comedy, 9 romance, 8 horror, 6 action).
-  Silent films may carry scores added long after release, in which case release
-  year dates neither the music nor the recording, and the era control is weaker
-  for those films. They are kept because Action and Horror have no spare
-  pre-1940 films to replace them.
-- OSSL-v2's audio is Demucs-separated from full film mixes. Separation quality
-  likely varies with how loud the dialogue and effects were, which itself
-  correlates with genre.
-- Film genre is a coarse proxy for what a cue is doing: a horror film contains
-  tender cues. Films carrying more than one target genre are dropped rather
-  than forced into a label.
+`01` and `02` need no audio processing; `03` is the slow step (feature extraction is
+cached, so later scripts and reruns are fast).
 
 ## Data
 
-OSSL-v2 is CC-BY-4.0. Kim, Chen, Wang, Dong & McAuley, *Open Screen Soundtrack
-Library Version 2*, ISMIR 2025 late-breaking demo.
+* `data/ossl/metadata.csv`, `data/ossl/clip_listing.csv`: OSSL-v2's film metadata
+  (IMDb genre tags, year) and its list of music clips.
+* `data/sample/films.csv`: the 382 films (191 comedy / 191 drama, matched within the era
+  bins 1928–39 and 1940–59).
+* `data/sample/clips.csv`: their 3,261 clips (the 12 longest per film, each at least
+  10 s), with the song each belongs to (clips less than 60 s apart in a film).
+
+Class rules: **comedy** = IMDb Comedy tag without Drama; **drama** = Drama tag without
+Comedy. All comedies are used; dramas are drawn at random to match the comedies within
+each era. `01_dataset_report.py` recomputes the eligibility and exclusion counts from
+the metadata and checks every sample film against the rules.
+
+## Method in brief
+
+* **Features** are computed per whole clip (and per 10 s window for condition B) after
+  loudness normalization (−23 LUFS). The nine musical features use audio resampled to
+  8 kHz (anti-aliased), so only content below 4 kHz contributes.
+* **Classifier:** standardize → logistic regression (L2, C = 1, classes weighted
+  equally). 5-fold cross-validation over films (stratified by genre × era), repeated
+  5 times. Held-out clip (or, in condition B, window) logits are averaged to songs, then films; each film's predictions are
+  averaged over the repeats. Film AUC with a 95% bootstrap interval (2,000 resamples).
+* **Per-feature tests:** film means of each feature; feature ~ genre + era (OLS, HC3
+  robust standard errors). d = era-adjusted difference / SD across films.
+* **Feature weights:** logistic regression of genre on all 9 standardized film-level
+  features + era (negligible regularization), with percentile-bootstrap intervals.
+
+Comedy is label 1: positive d and weights mean higher in / pointing toward comedy.
+
+## Reproducibility notes
+
+* Folds, bootstraps and draws use fixed seeds; the row order of `data/sample/clips.csv`
+  determines the folds, so keep it unchanged.
+* `requirements.txt` pins the versions of the original run. Other versions of librosa or
+  its resampler can change feature values slightly (and so results in the third decimal).
+* `reference_results/features/` holds the original run's feature values, for tracing any
+  difference to individual clips.
+* Feature extraction runs once in the main process before starting the parallel workers, so
+  librosa's numba code is compiled and cached a single time. Without this, workers compiling
+  simultaneously on a fresh install could crash with a segmentation fault.
+* Duplicate OSSL listings of one film are reduced to the listing with the most usable clips
+  (ties: the most usable music). One tie, The Phantom Empire (1935), keeps the listing the
+  original run kept, so the report gives the pool the sample was drawn from (74 films under
+  30 s of music; 450 eligible dramas). See `KEPT_LISTING` in `scripts/01_dataset_report.py`.
